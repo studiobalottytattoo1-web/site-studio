@@ -1,0 +1,27 @@
+import type { ReactNode } from "react";
+import styles from "./efeitos.module.css";
+
+// Cartão com brilho que segue o cursor. Só aparece com mouse; no toque, o cartão fica igual.
+export function BrilhoCartao({
+  como = "div",
+  className,
+  children,
+}: {
+  como?: "div" | "article";
+  className?: string;
+  children: ReactNode;
+}) {
+  const Tag = como;
+  return (
+    <Tag
+      className={`${styles.brilho} ${className ?? ""}`}
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--bx", `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty("--by", `${e.clientY - r.top}px`);
+      }}
+    >
+      {children}
+    </Tag>
+  );
+}

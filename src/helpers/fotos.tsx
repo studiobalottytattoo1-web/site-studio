@@ -114,4 +114,7 @@ export const fotos = {
     { src: foto("remocao-3.jpg"), alt: "Resultado de remoção de pigmento de sobrancelha" },
     { src: foto("remocao-4.jpg"), alt: "Resultado de remoção de pigmento de sobrancelha" },
   ] as { src: string; alt: string }[],
+  // Antes e depois de remoção: troque null por foto("nome.jpg") quando tiver o par de fotos.
+  remocaoAntes: null as string | null,
+  remocaoDepois: null as string | null,
 };

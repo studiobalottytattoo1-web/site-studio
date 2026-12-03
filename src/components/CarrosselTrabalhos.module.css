@@ -32,6 +32,25 @@
 .janela {
   overflow: hidden;
   margin: 0 -1.5rem;
+  padding: 1rem 0 2.2rem;
+  position: relative;
+  isolation: isolate;
+  /* As bordas se dissolvem no fundo, sem corte reto. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+/* Luz suave atrás do centro, para as fotos parecerem parte do fundo. */
+.janela::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(900px, 120%);
+  height: 520px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(184, 165, 201, 0.2), transparent);
+  z-index: -1;
+  pointer-events: none;
 }
 .trilho {
   display: flex;
@@ -42,20 +61,18 @@
   flex: 0 0 auto;
   width: min(300px, 68vw);
   margin-right: 1.1rem;
-  transition: transform 0.4s ease, opacity 0.4s ease;
-  transform: scale(0.88);
-  opacity: 0.6;
-}
-.slideAtual {
-  transform: scale(1);
-  opacity: 1;
+  transform-origin: center center;
+  will-change: transform, opacity;
 }
 .cartao {
   position: relative;
   aspect-ratio: 3 / 4.4;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--marrom);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  /* Reflexo suave embaixo de cada foto. */
+  -webkit-box-reflect: below 14px linear-gradient(transparent 62%, rgba(255, 254, 250, 0.2));
 }
 .tag {
   position: absolute;

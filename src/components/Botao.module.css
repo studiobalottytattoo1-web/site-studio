@@ -20,6 +20,30 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* Brilho que atravessa o botão ao passar o mouse. */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 254, 250, 0.45), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  z-index: -1;
+}
+@media (hover: hover) {
+  .btn:hover:not(:disabled)::after {
+    left: 130%;
+    transition: left 0.7s ease;
+  }
+}
 .verde {
   background: var(--verde);
   color: #fff;

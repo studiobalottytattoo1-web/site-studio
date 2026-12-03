@@ -2,7 +2,8 @@
   .item {
     border-radius: 4px;
     border: 1px solid var(--linha);
-    background-color: var(--algodao);
+    background-color: rgba(255, 254, 250, 0.72);
+    backdrop-filter: blur(10px);
     color: var(--card-foreground);
     overflow: hidden;
     margin-bottom: var(--spacing-3);

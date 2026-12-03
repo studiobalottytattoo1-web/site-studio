@@ -9,6 +9,9 @@ import { BiosegurancaSecao } from "../components/BiosegurancaSecao";
 import { AvaliacoesGoogle } from "../components/AvaliacoesGoogle";
 import { ContatoCartoes } from "../components/ContatoCartoes";
 import { FaixaPromocao } from "../components/FaixaPromocao";
+import { HeroInterativo } from "../components/HeroInterativo";
+import { LetrasRevelam } from "../components/LetrasRevelam";
+import { BrilhoCartao } from "../components/efeitos/BrilhoCartao";
 import { fotos } from "../helpers/fotos";
 import { contatos } from "../helpers/contatos";
 import styles from "./_index.module.css";
@@ -26,7 +29,7 @@ export default function InicioPage() {
 
       <FaixaPromocao />
 
-      <section className={styles.hero}>
+      <HeroInterativo className={styles.hero}>
         <div className={styles.fundo}>
           {fotos.casalEspaco || fotos.casalRetrato ? (
             <picture>
@@ -44,7 +47,9 @@ export default function InicioPage() {
         <div className={styles.veu} />
         <div className={styles.heroDentro}>
           <div className={styles.heroTexto}>
-            <h1 className={styles.heroTitulo}>Tatuagem e piercing com hora marcada e sem pressa.</h1>
+            <h1 className={styles.heroTitulo}>
+              <LetrasRevelam texto="Tatuagem e piercing com hora marcada e sem pressa." />
+            </h1>
             <p className={styles.heroSub}>Tales e Naju atendem de segunda a sábado, no centro de Guanhães.</p>
             <div className={styles.heroAcoes}>
               <Botao to="/pedir-orcamento" variant="claro">Pedir orçamento</Botao>
@@ -56,7 +61,7 @@ export default function InicioPage() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroInterativo>
 
       <Bloco
         id="servicos"
@@ -64,7 +69,7 @@ export default function InicioPage() {
         intro="Escolha o serviço para ver os detalhes ou peça o orçamento direto. O valor é combinado no WhatsApp, depois de entender a sua ideia."
       >
         <div className={styles.pilares}>
-          <article className={styles.pilar}>
+          <BrilhoCartao como="article" className={styles.pilar}>
             <div className={styles.pilarFoto}>
               <FotoSlot src={fotos.tales} alt="Tales preparando a máquina de tatuagem" posicao="50% 25%" />
             </div>
@@ -79,9 +84,9 @@ export default function InicioPage() {
                 <Link to="/tatuagem" className={styles.mais}>Saiba mais</Link>
               </div>
             </div>
-          </article>
+          </BrilhoCartao>
 
-          <article className={styles.pilar}>
+          <BrilhoCartao como="article" className={styles.pilar}>
             <div className={styles.pilarFoto}>
               <FotoSlot src={fotos.najuCartao} alt="Naju, body piercer" posicao="50% 20%" />
             </div>
@@ -96,9 +101,9 @@ export default function InicioPage() {
                 <Link to="/piercing" className={styles.mais}>Saiba mais</Link>
               </div>
             </div>
-          </article>
+          </BrilhoCartao>
 
-          <article className={styles.pilar}>
+          <BrilhoCartao como="article" className={styles.pilar}>
             <div className={styles.pilarFoto}>
               <FotoSlot src={fotos.remocao[1]?.src ?? null} alt="Remoção de tatuagem a laser em andamento" posicao="50% 30%" />
             </div>
@@ -113,7 +118,7 @@ export default function InicioPage() {
                 <Link to="/remocao-e-despigmentacao" className={styles.mais}>Saiba mais</Link>
               </div>
             </div>
-          </article>
+          </BrilhoCartao>
         </div>
       </Bloco>
 

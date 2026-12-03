@@ -12,6 +12,9 @@
   position: absolute;
   inset: 0;
   z-index: -2;
+  transform: translate3d(calc(var(--mx, 0) * -22px), calc(var(--my, 0) * -14px), 0) scale(1.05);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 .fundo picture,
 .fotoHero {
@@ -55,6 +58,25 @@
   inset: 0;
   z-index: -1;
   background: linear-gradient(to top, rgba(36, 35, 33, 0.92) 0%, rgba(36, 35, 33, 0.55) 38%, rgba(36, 35, 33, 0.08) 70%, rgba(36, 35, 33, 0.35) 100%);
+}
+/* Luz suave que segue o cursor sobre a foto do topo. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 50%), rgba(184, 165, 201, 0.3), transparent 36%);
+  mix-blend-mode: soft-light;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fundo {
+    transform: scale(1.02);
+    transition: none;
+  }
+  .hero::after {
+    display: none;
+  }
 }
 .heroDentro {
   width: 100%;
