@@ -68,6 +68,32 @@ export function CarrosselTrabalhos() {
     embla?.scrollTo(0, true);
   }, [filtro, embla, slides.length]);
 
+  // Efeito 3D: a foto gira um pouco conforme se afasta do centro, fica menor e mais apagada.
+  useEffect(() => {
+    if (!embla) return;
+    const girar = () => {
+      const raiz = embla.rootNode().getBoundingClientRect();
+      const centro = raiz.left + raiz.width / 2;
+      const metade = raiz.width / 2 || 1;
+      embla.slideNodes().forEach((no) => {
+        const r = no.getBoundingClientRect();
+        const d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - centro) / metade));
+        const a = Math.abs(d);
+        no.style.transform = reduzido
+          ? ""
+          : `perspective(900px) rotateY(${(-d * 30).toFixed(2)}deg) translateZ(${(-a * 70).toFixed(1)}px) scale(${(1 - a * 0.14).toFixed(3)})`;
+        no.style.opacity = (1 - a * 0.45).toFixed(3);
+      });
+    };
+    girar();
+    embla.on("scroll", girar);
+    embla.on("reInit", girar);
+    return () => {
+      embla.off("scroll", girar);
+      embla.off("reInit", girar);
+    };
+  }, [embla, reduzido, filtro, slides.length]);
+
   useEffect(() => {
     if (!embla || reduzido || manual || pausado || slides.length < 2) return;
     const t = setInterval(() => {
