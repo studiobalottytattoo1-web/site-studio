@@ -10,6 +10,7 @@ import RemocaoPage from "./pages/remocao-e-despigmentacao";
 import CuidadosPage from "./pages/cuidados-e-faq";
 import ContatoPage from "./pages/contato";
 import PedirOrcamentoPage from "./pages/pedir-orcamento";
+import GaleriasPage from "./pages/galerias";
 
 // Ao trocar de página, volta ao topo. Com #ancora, rola até o trecho.
 function RolarParaTopoOuAncora() {
@@ -41,6 +42,7 @@ export function App() {
         <Route path="/cuidados-e-faq" element={<CuidadosPage />} />
         <Route path="/contato" element={<ContatoPage />} />
         <Route path="/pedir-orcamento" element={<PedirOrcamentoPage />} />
+        <Route path="/galerias" element={<GaleriasPage />} />
         <Route path="*" element={<InicioPage />} />
       </Routes>
     </SiteShell>

@@ -4,7 +4,9 @@ import { Botao } from "../components/Botao";
 import { Bloco } from "../components/Bloco";
 import { FotoSlot } from "../components/FotoSlot";
 import { Rombos } from "../components/Rombos";
-import { CarrosselTrabalhos } from "../components/CarrosselTrabalhos";
+import { CoverFlow } from "../components/galeria3d/CoverFlow";
+import { LetrasRevelam } from "../components/galeria3d/LetrasRevelam";
+import { trabalhos } from "../helpers/galeria";
 import { BiosegurancaSecao } from "../components/BiosegurancaSecao";
 import { AvaliacoesGoogle } from "../components/AvaliacoesGoogle";
 import { ContatoCartoes } from "../components/ContatoCartoes";
@@ -44,7 +46,7 @@ export default function InicioPage() {
         <div className={styles.veu} />
         <div className={styles.heroDentro}>
           <div className={styles.heroTexto}>
-            <h1 className={styles.heroTitulo}>Tatuagem e piercing com hora marcada e sem pressa.</h1>
+            <h1 className={styles.heroTitulo}><LetrasRevelam texto="Tatuagem e piercing com hora marcada e sem pressa." /></h1>
             <p className={styles.heroSub}>Tales e Naju atendem de segunda a sábado, no centro de Guanhães.</p>
             <div className={styles.heroAcoes}>
               <Botao to="/pedir-orcamento" variant="claro">Pedir orçamento</Botao>
@@ -169,9 +171,14 @@ export default function InicioPage() {
         tom="escuro"
         titulo="Trabalhos do estúdio"
         intro="Tatuagens e coberturas feitas pelo Tales. Passe, arraste ou filtre."
-        acao={<Botao to="/tatuagem#trabalhos" variant="linha">Ver mais tatuagens</Botao>}
+        acao={
+          <>
+            <Botao to="/galerias" variant="linha">Galerias 3D</Botao>
+            <Botao to="/tatuagem#trabalhos" variant="linha">Ver mais tatuagens</Botao>
+          </>
+        }
       >
-        <CarrosselTrabalhos />
+        <CoverFlow itens={trabalhos} />
       </Bloco>
 
       <Bloco
