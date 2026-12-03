@@ -11,6 +11,7 @@ import { ContatoCartoes } from "../components/ContatoCartoes";
 import { FaixaPromocao } from "../components/FaixaPromocao";
 import { HeroInterativo } from "../components/HeroInterativo";
 import { LetrasRevelam } from "../components/LetrasRevelam";
+import { BrilhoCartao } from "../components/efeitos/BrilhoCartao";
 import { fotos } from "../helpers/fotos";
 import { contatos } from "../helpers/contatos";
 import styles from "./_index.module.css";
@@ -68,7 +69,7 @@ export default function InicioPage() {
         intro="Escolha o serviço para ver os detalhes ou peça o orçamento direto. O valor é combinado no WhatsApp, depois de entender a sua ideia."
       >
         <div className={styles.pilares}>
-          <article className={styles.pilar}>
+          <BrilhoCartao como="article" className={styles.pilar}>
             <div className={styles.pilarFoto}>
               <FotoSlot src={fotos.tales} alt="Tales preparando a máquina de tatuagem" posicao="50% 25%" />
             </div>
@@ -83,9 +84,9 @@ export default function InicioPage() {
                 <Link to="/tatuagem" className={styles.mais}>Saiba mais</Link>
               </div>
             </div>
-          </article>
+          </BrilhoCartao>
 
-          <article className={styles.pilar}>
+          <BrilhoCartao como="article" className={styles.pilar}>
             <div className={styles.pilarFoto}>
               <FotoSlot src={fotos.najuCartao} alt="Naju, body piercer" posicao="50% 20%" />
             </div>
@@ -100,9 +101,9 @@ export default function InicioPage() {
                 <Link to="/piercing" className={styles.mais}>Saiba mais</Link>
               </div>
             </div>
-          </article>
+          </BrilhoCartao>
 
-          <article className={styles.pilar}>
+          <BrilhoCartao como="article" className={styles.pilar}>
             <div className={styles.pilarFoto}>
               <FotoSlot src={fotos.remocao[1]?.src ?? null} alt="Remoção de tatuagem a laser em andamento" posicao="50% 30%" />
             </div>
@@ -117,7 +118,7 @@ export default function InicioPage() {
                 <Link to="/remocao-e-despigmentacao" className={styles.mais}>Saiba mais</Link>
               </div>
             </div>
-          </article>
+          </BrilhoCartao>
         </div>
       </Bloco>
 

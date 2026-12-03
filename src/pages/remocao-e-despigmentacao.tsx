@@ -5,6 +5,7 @@ import { HeroInterno } from "../components/HeroInterno";
 import { GradeFotos } from "../components/GradeFotos";
 import { BiosegurancaSecao } from "../components/BiosegurancaSecao";
 import { FaixaCTA } from "../components/FaixaCTA";
+import { CompararAntesDepois } from "../components/efeitos/CompararAntesDepois";
 import { fotos, topos } from "../helpers/fotos";
 import styles from "./remocao-e-despigmentacao.module.css";
 
@@ -60,6 +61,12 @@ export default function RemocaoPage() {
           </div>
         </div>
       </Bloco>
+
+      {fotos.remocaoAntes && fotos.remocaoDepois && (
+        <Bloco titulo="Antes e depois" intro="Mesma região, antes e depois do tratamento. Arraste a linha para comparar.">
+          <CompararAntesDepois antes={fotos.remocaoAntes} depois={fotos.remocaoDepois} />
+        </Bloco>
+      )}
 
       <Bloco tom="branco" titulo="Resultados reais" intro="Fotos de atendimentos feitos no estúdio, com autorização.">
         <GradeFotos itens={resultados} minimo={4} proporcao="280 / 380" colunas={4} />
