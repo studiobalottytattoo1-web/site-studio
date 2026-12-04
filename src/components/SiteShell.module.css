@@ -2,6 +2,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  /* Cria uma camada própria: o fundo de pontos fica atrás do conteúdo, mas acima do fundo do site. */
+  isolation: isolate;
   background: var(--algodao);
   color: var(--preto);
   font-family: var(--font-family-base);
