@@ -13,7 +13,7 @@ import { HeroInterativo } from "../components/HeroInterativo";
 import { LetrasRevelam } from "../components/LetrasRevelam";
 import { BrilhoCartao } from "../components/efeitos/BrilhoCartao";
 import { AberturaFotos } from "../components/AberturaFotos";
-import { FaixaProcedimentos } from "../components/FaixaProcedimentos";
+import { CoverflowFotos } from "../components/CoverflowFotos";
 import { fotos } from "../helpers/fotos";
 import { contatos } from "../helpers/contatos";
 import styles from "./_index.module.css";
@@ -75,6 +75,8 @@ export default function InicioPage() {
         titulo="O que fazemos no estúdio"
         intro="Escolha o serviço para ver os detalhes ou peça o orçamento direto. O valor é combinado no WhatsApp, depois de entender a sua ideia."
       >
+        <CoverflowFotos />
+
         <div className={styles.pilares}>
           <BrilhoCartao como="article" className={styles.pilar}>
             <div className={styles.pilarFoto}>
@@ -127,10 +129,6 @@ export default function InicioPage() {
             </div>
           </BrilhoCartao>
         </div>
-      </Bloco>
-
-      <Bloco tom="escuro" titulo="Procedimentos do estúdio" intro="Passe o mouse sobre as fotos, ou toque, para abrir cada uma.">
-        <FaixaProcedimentos />
       </Bloco>
 
       <section className={styles.furinho}>
