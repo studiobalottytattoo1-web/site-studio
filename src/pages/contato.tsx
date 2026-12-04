@@ -34,7 +34,7 @@ export default function ContatoPage() {
       </HeroInterno>
 
       <Bloco tom="escuro" titulo="WhatsApp">
-        <ContatoCartoes />
+        <ContatoCartoes brilho />
       </Bloco>
 
       <Bloco titulo="Onde estamos">

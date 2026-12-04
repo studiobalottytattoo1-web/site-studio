@@ -7,6 +7,7 @@ import { GradeFotos } from "../components/GradeFotos";
 import { BiosegurancaSecao } from "../components/BiosegurancaSecao";
 import { FaixaCTA } from "../components/FaixaCTA";
 import { Revelar } from "../components/efeitos/Revelar";
+import { Inclinar } from "../components/efeitos/Inclinar";
 import { fotos, topos } from "../helpers/fotos";
 import { contatos } from "../helpers/contatos";
 import { whatsappLink } from "../helpers/whatsappLink";
@@ -63,12 +64,12 @@ export default function FurinhoHumanizadoPage() {
               biossegurança do estúdio.
             </p>
             <div className={styles.detalhes}>
-              <div className={styles.detalhe}>
+              <Inclinar className={styles.detalhe}>
                 <FotoSlot src={fotos.furinhoDetalhe[0]} alt="Detalhe do brinco em orelha de bebê" />
-              </div>
-              <div className={styles.detalhe}>
+              </Inclinar>
+              <Inclinar className={styles.detalhe}>
                 <FotoSlot src={fotos.furinhoDetalhe[1]} alt="Detalhe do brinco em orelha de bebê" />
-              </div>
+              </Inclinar>
             </div>
           </div>
         </div>

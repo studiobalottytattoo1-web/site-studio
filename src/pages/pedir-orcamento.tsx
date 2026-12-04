@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet";
 import { useSearchParams } from "react-router-dom";
+import { Check } from "lucide-react";
 import { Botao } from "../components/Botao";
 import { HeroInterno } from "../components/HeroInterno";
 import { servicos, type ServicoId, type Destino } from "../helpers/servicos";
@@ -36,6 +37,8 @@ export default function PedirOrcamentoPage() {
     servicos.some((s) => s.id === servicoInicial) ? [servicoInicial as ServicoId] : [],
   );
   const [falarCom, setFalarCom] = useState<FalarCom>("auto");
+  // "Automático" é o padrão; só conta como escolha quando a pessoa clica numa opção.
+  const [falarComTocado, setFalarComTocado] = useState(false);
   const [descricao, setDescricao] = useState(estiloInicial ? `Tenho interesse em: ${estiloInicial}. ` : "");
 
   const promoAtiva = promocaoVigente();
@@ -75,6 +78,14 @@ export default function PedirOrcamentoPage() {
 
   const pronto = escolhidos.length > 0 && destinos.length > 0;
 
+  // Indicador dos três passos: marca o que já foi feito e aponta o próximo.
+  const etapas = [
+    { rotulo: "Serviço", feito: escolhidos.length > 0 },
+    { rotulo: "Profissional", feito: falarComTocado },
+    { rotulo: "Sua ideia", feito: descricao.trim().length > 0 },
+  ];
+  const etapaAtual = etapas.findIndex((e) => !e.feito);
+
   return (
     <div>
       <Helmet>
@@ -97,6 +108,19 @@ export default function PedirOrcamentoPage() {
               <b>{promocao.percentual}% de desconto na tatuagem</b>. {promocao.texto} {promocao.validade}
             </p>
           )}
+          <ol className={styles.etapas} aria-label="Andamento do pedido">
+            {etapas.map((e, i) => (
+              <li
+                key={e.rotulo}
+                className={`${styles.etapa} ${e.feito ? styles.etapaFeita : ""} ${i === etapaAtual ? styles.etapaAtual : ""}`}
+                aria-current={i === etapaAtual ? "step" : undefined}
+              >
+                <span className={styles.etapaNumero}>{e.feito ? <Check size={14} aria-hidden="true" /> : i + 1}</span>
+                {e.rotulo}
+              </li>
+            ))}
+          </ol>
+
           <fieldset className={styles.passo}>
             <legend className={styles.passoTitulo}>O que você procura?</legend>
             <p className={styles.ajuda}>Pode marcar mais de um.</p>
@@ -135,7 +159,10 @@ export default function PedirOrcamentoPage() {
                   type="button"
                   aria-pressed={falarCom === o.id}
                   className={`${styles.segBtn} ${falarCom === o.id ? styles.segAtivo : ""}`}
-                  onClick={() => setFalarCom(o.id)}
+                  onClick={() => {
+                    setFalarCom(o.id);
+                    setFalarComTocado(true);
+                  }}
                 >
                   {o.rotulo}
                 </button>

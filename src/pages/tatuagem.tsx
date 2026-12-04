@@ -47,7 +47,7 @@ export default function TatuagemPage() {
       </Bloco>
 
       <Bloco id="trabalhos" tom="escuro" titulo="Trabalhos do Tales" intro="Alguns trabalhos feitos no estúdio.">
-        <GaleriaPaginada itens={trabalhos} porPagina={6} rotulo="Trabalhos do Tales" />
+        <GaleriaPaginada itens={trabalhos} porPagina={6} rotulo="Trabalhos do Tales" ampliavel />
       </Bloco>
 
       <Bloco id="cobertura" titulo="Cobertura (cover up) de tatuagem" intro="Transformamos uma tatuagem antiga em um desenho novo.">
