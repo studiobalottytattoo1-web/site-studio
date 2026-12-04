@@ -6,13 +6,11 @@
   max-width: 1180px;
   margin: 0 auto;
 }
-/* Seções claras são translúcidas: os pontos do fundo aparecem de leve por trás delas.
-   As escuras continuam opacas, para não clarear o preto com o creme que fica atrás. */
 .algodao {
-  background: rgba(243, 239, 230, 0.72);
+  background: var(--algodao);
 }
 .branco {
-  background: rgba(255, 254, 250, 0.72);
+  background: var(--branco);
   border-block: 1px solid var(--linha);
 }
 .escuro {
