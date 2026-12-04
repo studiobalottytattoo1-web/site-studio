@@ -6,6 +6,7 @@ import { FotoSlot } from "../components/FotoSlot";
 import { GradeFotos } from "../components/GradeFotos";
 import { BiosegurancaSecao } from "../components/BiosegurancaSecao";
 import { FaixaCTA } from "../components/FaixaCTA";
+import { Revelar } from "../components/efeitos/Revelar";
 import { fotos, topos } from "../helpers/fotos";
 import { contatos } from "../helpers/contatos";
 import { whatsappLink } from "../helpers/whatsappLink";
@@ -75,17 +76,19 @@ export default function FurinhoHumanizadoPage() {
 
       <Bloco tom="branco" titulo="Como funciona">
         <div className={styles.passos}>
-          {passos.map((p) => (
-            <div key={p.t} className={styles.passo}>
-              <h3 className={styles.passoTitulo}>{p.t}</h3>
-              <p className={styles.passoTexto}>{p.d}</p>
-            </div>
+          {passos.map((p, i) => (
+            <Revelar key={p.t} atraso={i * 120}>
+              <div className={styles.passo}>
+                <h3 className={styles.passoTitulo}>{p.t}</h3>
+                <p className={styles.passoTexto}>{p.d}</p>
+              </div>
+            </Revelar>
           ))}
         </div>
       </Bloco>
 
-      <Bloco tom="marrom" titulo="Famílias que passaram por aqui" intro="Alguns bebês e famílias atendidos pela Naju, com autorização.">
-        <GradeFotos itens={familias} minimo={6} proporcao="3 / 4" colunas={3} tom="escuro" />
+      <Bloco tom="marrom" titulo="Famílias que passaram por aqui" intro="Alguns bebês e famílias atendidos pela Naju, com autorização. Clique numa foto para ampliar.">
+        <GradeFotos itens={familias} minimo={6} proporcao="3 / 4" colunas={3} tom="escuro" ampliavel />
       </Bloco>
 
       <BiosegurancaSecao />

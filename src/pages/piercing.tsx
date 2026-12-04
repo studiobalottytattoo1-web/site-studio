@@ -7,6 +7,8 @@ import { Rombos } from "../components/Rombos";
 import { BiosegurancaSecao } from "../components/BiosegurancaSecao";
 import { FaixaCTA } from "../components/FaixaCTA";
 import { PiercingRegioes } from "../components/PiercingRegioes";
+import { Inclinar } from "../components/efeitos/Inclinar";
+import { Revelar } from "../components/efeitos/Revelar";
 import { fotos, topos } from "../helpers/fotos";
 import styles from "./piercing.module.css";
 
@@ -44,9 +46,9 @@ export default function PiercingPage() {
 
       <Bloco>
         <div className={styles.perfil}>
-          <div className={styles.perfilFoto}>
+          <Inclinar className={styles.perfilFoto}>
             <FotoSlot src={fotos.piercingNaju ?? fotos.naju} alt="Naju, body piercer" posicao="50% 15%" />
-          </div>
+          </Inclinar>
           <div>
             <h2 className={styles.titulo}>Naju, body piercer</h2>
             <p className={styles.texto}>
@@ -61,14 +63,16 @@ export default function PiercingPage() {
         </div>
       </Bloco>
 
-      <Bloco tom="branco" titulo="Detalhes que ficam." intro="Piercings aplicados pela Naju.">
+      <Bloco tom="branco" titulo="Detalhes que ficam." intro="Piercings aplicados pela Naju. Clique numa foto para ampliar.">
         <Rombos
           fotos={galeria.slice(0, 5)}
           alts={galeria.slice(0, 5).map((_, i) => `Piercing aplicado pela Naju, foto ${i + 1}`)}
+          ampliavel
         />
         <Rombos
           fotos={galeria.slice(5)}
           alts={galeria.slice(5).map((_, i) => `Piercing aplicado pela Naju, foto ${i + 6}`)}
+          ampliavel
         />
       </Bloco>
 
@@ -79,11 +83,13 @@ export default function PiercingPage() {
             ["Joia", "Você escolhe a joia entre as opções premium do estúdio."],
             ["Aplicação", "Com materiais descartáveis, luvas e tudo esterilizado na autoclave."],
             ["Cuidados", "Orientação por escrito e a Naju acompanha pelo WhatsApp."],
-          ].map(([t, d]) => (
-            <div key={t} className={styles.etapa}>
-              <h3 className={styles.etapaTitulo}>{t}</h3>
-              <p className={styles.etapaTexto}>{d}</p>
-            </div>
+          ].map(([t, d], i) => (
+            <Revelar key={t} atraso={i * 120}>
+              <div className={styles.etapa}>
+                <h3 className={styles.etapaTitulo}>{t}</h3>
+                <p className={styles.etapaTexto}>{d}</p>
+              </div>
+            </Revelar>
           ))}
         </div>
       </Bloco>

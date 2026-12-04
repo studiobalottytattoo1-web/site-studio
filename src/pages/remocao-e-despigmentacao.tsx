@@ -6,6 +6,8 @@ import { GradeFotos } from "../components/GradeFotos";
 import { BiosegurancaSecao } from "../components/BiosegurancaSecao";
 import { FaixaCTA } from "../components/FaixaCTA";
 import { CompararAntesDepois } from "../components/efeitos/CompararAntesDepois";
+import { BrilhoCartao } from "../components/efeitos/BrilhoCartao";
+import { Revelar } from "../components/efeitos/Revelar";
 import { fotos, topos } from "../helpers/fotos";
 import styles from "./remocao-e-despigmentacao.module.css";
 
@@ -33,7 +35,7 @@ export default function RemocaoPage() {
 
       <Bloco>
         <div className={styles.duas}>
-          <div className={styles.cartao}>
+          <BrilhoCartao className={styles.cartao}>
             <h2 className={styles.titulo}>Remoção de tatuagem</h2>
             <p className={styles.texto}>
               Para clarear ou remover uma tatuagem, a Naju avalia o tamanho, as cores, a profundidade do pigmento e a sua
@@ -45,8 +47,8 @@ export default function RemocaoPage() {
             <div className={styles.acoes}>
               <Botao to="/pedir-orcamento?servico=remocao">Pedir orçamento</Botao>
             </div>
-          </div>
-          <div id="sobrancelhas" className={styles.cartao}>
+          </BrilhoCartao>
+          <BrilhoCartao id="sobrancelhas" className={styles.cartao}>
             <h2 className={styles.titulo}>Despigmentação de sobrancelhas</h2>
             <p className={styles.texto}>
               Para quem quer retirar ou suavizar o pigmento de uma sobrancelha feita antes, seja para refazer o desenho ou
@@ -58,7 +60,7 @@ export default function RemocaoPage() {
             <div className={styles.acoes}>
               <Botao to="/pedir-orcamento?servico=sobrancelha">Pedir orçamento</Botao>
             </div>
-          </div>
+          </BrilhoCartao>
         </div>
       </Bloco>
 
@@ -68,8 +70,8 @@ export default function RemocaoPage() {
         </Bloco>
       )}
 
-      <Bloco tom="branco" titulo="Resultados reais" intro="Fotos de atendimentos feitos no estúdio, com autorização.">
-        <GradeFotos itens={resultados} minimo={4} proporcao="280 / 380" colunas={4} />
+      <Bloco tom="branco" titulo="Resultados reais" intro="Fotos de atendimentos feitos no estúdio, com autorização. Clique numa foto para ampliar.">
+        <GradeFotos itens={resultados} minimo={4} proporcao="280 / 380" colunas={4} ampliavel />
       </Bloco>
 
       <Bloco titulo="Como funciona">
@@ -79,11 +81,13 @@ export default function RemocaoPage() {
             ["Plano", "Ela explica o que esperar e quantas sessões são estimadas."],
             ["Sessões", "Atendimento com hora marcada, no intervalo combinado entre uma e outra."],
             ["Acompanhamento", "Orientação de cuidados e retorno pelo WhatsApp."],
-          ].map(([t, d]) => (
-            <div key={t} className={styles.etapa}>
-              <h3 className={styles.etapaTitulo}>{t}</h3>
-              <p className={styles.etapaTexto}>{d}</p>
-            </div>
+          ].map(([t, d], i) => (
+            <Revelar key={t} atraso={i * 120}>
+              <div className={styles.etapa}>
+                <h3 className={styles.etapaTitulo}>{t}</h3>
+                <p className={styles.etapaTexto}>{d}</p>
+              </div>
+            </Revelar>
           ))}
         </div>
       </Bloco>

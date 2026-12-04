@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import styles from "./HeroInterno.module.css";
 
 interface HeroInternoProps {
@@ -19,11 +19,30 @@ interface HeroInternoProps {
 export function HeroInterno({ titulo, texto, children, fotoComputador, fotoCelular, alt = "", comLogo = false, escurecer = 0 }: HeroInternoProps) {
   const [falhou, setFalhou] = useState(false);
   const temFoto = Boolean(fotoComputador || fotoCelular) && !falhou;
+  const fotoRef = useRef<HTMLPictureElement>(null);
+
+  // A foto acompanha o cursor de leve. O movimento só aparece com mouse (ver o CSS).
+  const mover = (e: ReactPointerEvent<HTMLElement>) => {
+    const foto = fotoRef.current;
+    if (!foto) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    foto.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    foto.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  };
+  const sair = () => {
+    fotoRef.current?.style.setProperty("--px", "0");
+    fotoRef.current?.style.setProperty("--py", "0");
+  };
+
   return (
-    <section className={`${styles.hero} ${temFoto ? styles.comFoto : ""} ${comLogo && !temFoto ? styles.comLogo : ""}`}>
+    <section
+      onPointerMove={mover}
+      onPointerLeave={sair}
+      className={`${styles.hero} ${temFoto ? styles.comFoto : ""} ${comLogo && !temFoto ? styles.comLogo : ""}`}
+    >
       {temFoto && (
         <>
-          <picture className={styles.fundoFoto}>
+          <picture ref={fotoRef} className={styles.fundoFoto}>
             {fotoComputador && <source media="(min-width: 900px)" srcSet={fotoComputador} />}
             <img
               src={fotoCelular ?? fotoComputador ?? ""}

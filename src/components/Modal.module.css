@@ -24,6 +24,9 @@
 .caixa:focus {
   outline: none;
 }
+.largo {
+  width: min(980px, 100%);
+}
 .fechar {
   position: absolute;
   top: 0.7rem;

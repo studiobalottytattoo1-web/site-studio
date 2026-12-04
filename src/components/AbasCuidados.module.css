@@ -1,0 +1,95 @@
+.raiz {
+  max-width: 880px;
+}
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  border-bottom: 1px solid var(--linha);
+}
+.aba {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  background: none;
+  border: 0;
+  color: var(--texto-suave);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.aba i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--madeira);
+  transform: rotate(45deg);
+  transition: background 0.3s ease;
+}
+.aba:hover {
+  color: var(--marrom);
+}
+.aba:focus-visible {
+  outline: 2px solid var(--lilas);
+  outline-offset: 2px;
+}
+.abaAtiva {
+  color: var(--marrom);
+}
+.abaAtiva i {
+  background: var(--madeira);
+}
+.abaAtiva::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--marrom);
+}
+.painel {
+  margin-top: 1.8rem;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 4px;
+  padding: 1.8rem;
+  animation: entra 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.titulo {
+  font: 400 1.6rem / 1.2 var(--font-family-display);
+  color: var(--marrom);
+  margin-bottom: 0.7rem;
+}
+.texto {
+  color: var(--texto-suave);
+  font-weight: 300;
+  font-size: 1.02rem;
+  max-width: 60ch;
+}
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .painel {
+    animation: none;
+  }
+  .aba,
+  .aba i {
+    transition: none;
+  }
+}
+@media (max-width: 560px) {
+  .painel {
+    padding: 1.3rem;
+  }
+}
