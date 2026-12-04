@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import styles from "./FundoPontos.module.css";
 
 // Fundo de todas as páginas: uma grade de pontos que respira, com anéis saindo do centro.
-// No computador, os pontos perto do cursor acendem. A camada não recebe cliques e fica por cima do conteúdo,
-// com opacidade baixa, para aparecer nas seções claras e escuras sem atrapalhar a leitura.
+// No computador, os pontos perto do cursor acendem. A camada fica atrás do conteúdo (ver o CSS),
+// e as seções são translúcidas, então os pontos aparecem de leve sem cobrir texto nem fotos.
 // Escrito do zero, a partir da ideia do Breathing Dots e do Cursor Ring Field (Originkit).
 
 const COR = "165, 121, 81"; // tom madeira: aparece em fundo claro e escuro
@@ -22,7 +22,7 @@ export function FundoPontos() {
 
     let largura = 0;
     let altura = 0;
-    let espaco = 26;
+    let espaco = 32;
     let pontos: { x: number; y: number }[] = [];
     let rato = { x: -9999, y: -9999 };
     let quadro = 0;
@@ -36,7 +36,7 @@ export function FundoPontos() {
       el.width = Math.round(largura * escala);
       el.height = Math.round(altura * escala);
       ctx.setTransform(escala, 0, 0, escala, 0, 0);
-      espaco = largura < 640 ? 22 : 26;
+      espaco = largura < 640 ? 24 : 32;
       pontos = [];
       for (let y = espaco / 2; y < altura + espaco; y += espaco) {
         for (let x = espaco / 2; x < largura + espaco; x += espaco) {
@@ -57,9 +57,9 @@ export function FundoPontos() {
           const dr = Math.hypot(p.x - rato.x, p.y - rato.y);
           forca = Math.min(1, forca + Math.max(0, 1 - dr / 140) * 0.9);
         }
-        ctx.fillStyle = `rgba(${COR}, ${(0.06 + forca * 0.34).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${COR}, ${(0.16 + forca * 0.6).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 0.6 + forca * 1.2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 0.8 + forca * 1.1, 0, Math.PI * 2);
         ctx.fill();
       }
     };
