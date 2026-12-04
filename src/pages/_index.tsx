@@ -12,6 +12,7 @@ import { FaixaPromocao } from "../components/FaixaPromocao";
 import { HeroInterativo } from "../components/HeroInterativo";
 import { LetrasRevelam } from "../components/LetrasRevelam";
 import { BrilhoCartao } from "../components/efeitos/BrilhoCartao";
+import { AberturaFotos } from "../components/AberturaFotos";
 import { fotos } from "../helpers/fotos";
 import { contatos } from "../helpers/contatos";
 import styles from "./_index.module.css";
@@ -43,6 +44,11 @@ export default function InicioPage() {
           ) : (
             <div className={styles.semFoto} aria-hidden="true" />
           )}
+          <AberturaFotos
+            fotos={[fotos.talesEspaco, fotos.naju, fotos.casal2, fotos.tatuagens[0]?.src, fotos.casal3].filter(
+              (s): s is string => !!s,
+            )}
+          />
         </div>
         <div className={styles.veu} />
         <div className={styles.heroDentro}>
