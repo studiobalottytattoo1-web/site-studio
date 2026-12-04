@@ -90,6 +90,17 @@
   overflow: hidden;
   border-radius: 4px;
   background: var(--marrom);
+  transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* No computador, a foto sob o cursor cresce e as outras encolhem um pouco. */
+@media (hover: hover) and (min-width: 641px) {
+  .espacoGrade:hover .espacoFoto {
+    scale: 0.94;
+  }
+  .espacoGrade .espacoFoto:hover {
+    scale: 1.08;
+    z-index: 2;
+  }
 }
 .espacoTexto {
   font-weight: 300;

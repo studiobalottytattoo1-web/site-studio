@@ -5,6 +5,7 @@ import { HeroInterno } from "../components/HeroInterno";
 import { topos } from "../helpers/fotos";
 import { FaixaCTA } from "../components/FaixaCTA";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/Accordion";
+import { AbasCuidados } from "../components/AbasCuidados";
 import styles from "./cuidados-e-faq.module.css";
 
 const cuidados = [
@@ -46,15 +47,8 @@ export default function CuidadosFaqPage() {
         texto="O que fazer depois do atendimento e as respostas para as dúvidas que mais aparecem."
       />
 
-      <Bloco titulo="Cuidados depois do atendimento" intro="Orientações gerais. Cada caso recebe a orientação completa no dia do atendimento.">
-        <div className={styles.cuidados}>
-          {cuidados.map((c) => (
-            <div key={c.t} className={styles.cuidado}>
-              <h3 className={styles.cuidadoTitulo}>{c.t}</h3>
-              <p className={styles.cuidadoTexto}>{c.d}</p>
-            </div>
-          ))}
-        </div>
+      <Bloco titulo="Cuidados depois do atendimento" intro="Escolha o serviço. Cada caso recebe a orientação completa no dia do atendimento.">
+        <AbasCuidados itens={cuidados} />
       </Bloco>
 
       <Bloco tom="branco" titulo="Perguntas frequentes">

@@ -16,15 +16,17 @@
   translate: 0 2.4rem;
 }
 .rombo {
-  transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
 }
-/* No computador, a foto sob o cursor cresce e as outras encolhem um pouco. */
+/* No computador, o losango sob o cursor cresce bem mais, e os outros encolhem e apagam um pouco. */
 @media (hover: hover) and (min-width: 641px) {
   .fila:hover .rombo {
-    scale: 0.92;
+    scale: 0.9;
+    opacity: 0.72;
   }
   .fila .rombo:hover {
-    scale: 1.1;
+    scale: 1.18;
+    opacity: 1;
     z-index: 2;
   }
 }

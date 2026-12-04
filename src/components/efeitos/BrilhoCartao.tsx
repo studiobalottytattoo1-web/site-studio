@@ -5,15 +5,18 @@ import styles from "./efeitos.module.css";
 export function BrilhoCartao({
   como = "div",
   className,
+  id,
   children,
 }: {
   como?: "div" | "article";
   className?: string;
+  id?: string;
   children: ReactNode;
 }) {
   const Tag = como;
   return (
     <Tag
+      id={id}
       className={`${styles.brilho} ${className ?? ""}`}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();

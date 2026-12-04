@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { FotoSlot } from "./FotoSlot";
+import { AmpliavelFoto } from "./AmpliavelFoto";
 import styles from "./GaleriaPaginada.module.css";
 
 interface Item {
@@ -14,10 +15,11 @@ interface Props {
   itens: Item[];
   porPagina?: number; // quantas fotos por grupo
   rotulo?: string; // nome da galeria para leitores de tela
+  ampliavel?: boolean; // abre a foto em tamanho maior ao clicar
 }
 
 // Galeria em grupos (páginas) de 6 fotos. Passa de lado com as setas, os pontos ou arrastando o dedo.
-export function GaleriaPaginada({ itens, porPagina = 6, rotulo = "Galeria de trabalhos" }: Props) {
+export function GaleriaPaginada({ itens, porPagina = 6, rotulo = "Galeria de trabalhos", ampliavel = false }: Props) {
   const paginas = useMemo(() => {
     const lista = [...itens];
     while (lista.length < porPagina) lista.push({ src: null, alt: `Foto ${lista.length + 1}` });
@@ -59,7 +61,9 @@ export function GaleriaPaginada({ itens, porPagina = 6, rotulo = "Galeria de tra
               <div className={styles.grade}>
                 {grupo.map((f, i) => (
                   <div key={i} className={styles.item}>
-                    <FotoSlot src={f.src} alt={f.alt} rotulo="Adicionar foto" />
+                    <AmpliavelFoto src={ampliavel ? f.src : null} alt={f.alt}>
+                      <FotoSlot src={f.src} alt={f.alt} rotulo="Adicionar foto" />
+                    </AmpliavelFoto>
                     {f.cobertura && <span className={styles.tag}>Cobertura</span>}
                   </div>
                 ))}

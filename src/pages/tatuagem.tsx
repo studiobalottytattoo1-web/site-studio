@@ -7,6 +7,9 @@ import { FotoSlot } from "../components/FotoSlot";
 import { GaleriaPaginada } from "../components/GaleriaPaginada";
 import { FaixaCTA } from "../components/FaixaCTA";
 import { EstilosTatuagem } from "../components/EstilosTatuagem";
+import { AmpliavelFoto } from "../components/AmpliavelFoto";
+import { BrilhoCartao } from "../components/efeitos/BrilhoCartao";
+import { Revelar } from "../components/efeitos/Revelar";
 import { fotos, topos } from "../helpers/fotos";
 import styles from "./tatuagem.module.css";
 
@@ -44,12 +47,12 @@ export default function TatuagemPage() {
       </Bloco>
 
       <Bloco id="trabalhos" tom="escuro" titulo="Trabalhos do Tales" intro="Alguns trabalhos feitos no estúdio.">
-        <GaleriaPaginada itens={trabalhos} porPagina={6} rotulo="Trabalhos do Tales" />
+        <GaleriaPaginada itens={trabalhos} porPagina={6} rotulo="Trabalhos do Tales" ampliavel />
       </Bloco>
 
       <Bloco id="cobertura" titulo="Cobertura (cover up) de tatuagem" intro="Transformamos uma tatuagem antiga em um desenho novo.">
         <div className={styles.duas}>
-          <div className={styles.cartao}>
+          <BrilhoCartao className={styles.cartao}>
             <h3 className={styles.cartaoTitulo}>Como funciona</h3>
             <p className={styles.texto}>
               O Tales avalia a tatuagem que você já tem (tamanho, cor e traço) e desenha um projeto que cobre o desenho
@@ -61,8 +64,8 @@ export default function TatuagemPage() {
             <div className={styles.acoes}>
               <Botao to="/pedir-orcamento?servico=cobertura">Pedir orçamento de cobertura</Botao>
             </div>
-          </div>
-          <div className={styles.cartao}>
+          </BrilhoCartao>
+          <BrilhoCartao className={styles.cartao}>
             <h3 className={styles.cartaoTitulo}>Antes de pedir</h3>
             <ul className={styles.lista}>
               <li>Foto da tatuagem atual, com boa luz.</li>
@@ -72,7 +75,7 @@ export default function TatuagemPage() {
             <p className={styles.texto}>
               Se a ideia for apagar a tatuagem, veja a <Link to="/remocao-e-despigmentacao" className={styles.linkSub}>remoção de tatuagem</Link> com a Naju.
             </p>
-          </div>
+          </BrilhoCartao>
         </div>
       </Bloco>
 
@@ -80,7 +83,9 @@ export default function TatuagemPage() {
         <div className={styles.miniaturas}>
           {fotos.camuflagem.map((f) => (
             <div key={f.src} className={styles.miniatura}>
-              <FotoSlot src={f.src} alt={f.alt} />
+              <AmpliavelFoto src={f.src} alt={f.alt}>
+                <FotoSlot src={f.src} alt={f.alt} />
+              </AmpliavelFoto>
             </div>
           ))}
         </div>
@@ -107,11 +112,13 @@ export default function TatuagemPage() {
       <Bloco titulo="Como é o atendimento">
         <div className={styles.etapas}>
           {etapas.map((e, i) => (
-            <div key={e.titulo} className={styles.etapa}>
-              <span className={styles.numero}>{i + 1}</span>
-              <h3 className={styles.etapaTitulo}>{e.titulo}</h3>
-              <p className={styles.etapaTexto}>{e.texto}</p>
-            </div>
+            <Revelar key={e.titulo} atraso={i * 120}>
+              <div className={styles.etapa}>
+                <span className={styles.numero}>{i + 1}</span>
+                <h3 className={styles.etapaTitulo}>{e.titulo}</h3>
+                <p className={styles.etapaTexto}>{e.texto}</p>
+              </div>
+            </Revelar>
           ))}
         </div>
       </Bloco>

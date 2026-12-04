@@ -7,12 +7,13 @@ interface ModalProps {
   onFechar: () => void;
   titulo: string;
   children: ReactNode;
+  largo?: boolean; // janela mais larga, para fotos ampliadas
 }
 
 const FOCAVEIS = 'a[href],button:not([disabled]),input,textarea,select,[tabindex]:not([tabindex="-1"])';
 
 // Janela sobre a página. Fecha com Escape, com o X ou clicando fora. Mantém o foco dentro enquanto aberta.
-export function Modal({ aberto, onFechar, titulo, children }: ModalProps) {
+export function Modal({ aberto, onFechar, titulo, children, largo = false }: ModalProps) {
   const caixa = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -51,7 +52,14 @@ export function Modal({ aberto, onFechar, titulo, children }: ModalProps) {
   if (!aberto) return null;
   return (
     <div className={styles.fundo} onMouseDown={(e) => e.target === e.currentTarget && onFechar()}>
-      <div ref={caixa} className={styles.caixa} role="dialog" aria-modal="true" aria-label={titulo} tabIndex={-1}>
+      <div
+        ref={caixa}
+        className={`${styles.caixa} ${largo ? styles.largo : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={titulo}
+        tabIndex={-1}
+      >
         <button type="button" className={styles.fechar} onClick={onFechar} aria-label="Fechar">
           <X size={20} />
         </button>

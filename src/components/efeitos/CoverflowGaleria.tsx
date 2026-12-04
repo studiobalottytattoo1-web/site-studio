@@ -74,9 +74,11 @@ export function CoverflowGaleria({ fotos, cardWidth, cardHeight, altura }: Cover
 
   if (n === 0) return null;
 
+  // Com "reduzir movimento" ligado no aparelho, as trocas acontecem sem animação.
+  const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const raioEfetivo = (RAIO / 20) * (Math.min(cardWidth, cardHeight) / 2);
   const escurecer = 1 - OPACIDADE / 100;
-  const transicao = `transform ${DURACAO}s ${EASE}, opacity ${DURACAO}s ${EASE}`;
+  const transicao = reduzir ? "none" : `transform ${DURACAO}s ${EASE}, opacity ${DURACAO}s ${EASE}`;
 
   const raiz: CSSProperties = {
     position: "relative",
@@ -155,7 +157,7 @@ export function CoverflowGaleria({ fotos, cardWidth, cardHeight, altura }: Cover
                   inset: 0,
                   background: "#000000",
                   opacity: central ? 0 : escurecer,
-                  transition: `opacity ${DURACAO}s ${EASE}`,
+                  transition: reduzir ? "none" : `opacity ${DURACAO}s ${EASE}`,
                   pointerEvents: "none",
                 }}
               />

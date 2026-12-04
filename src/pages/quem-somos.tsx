@@ -1,10 +1,13 @@
 import { Helmet } from "react-helmet";
-import { Botao } from "../components/Botao";
 import { Bloco } from "../components/Bloco";
+import { AvaliacoesGoogle } from "../components/AvaliacoesGoogle";
+import { Botao } from "../components/Botao";
 import { HeroInterno } from "../components/HeroInterno";
 import { FotoSlot } from "../components/FotoSlot";
 import { BiosegurancaSecao } from "../components/BiosegurancaSecao";
 import { FaixaCTA } from "../components/FaixaCTA";
+import { AmpliavelFoto } from "../components/AmpliavelFoto";
+import { Inclinar } from "../components/efeitos/Inclinar";
 import { fotos, topos } from "../helpers/fotos";
 import { contatos } from "../helpers/contatos";
 import { whatsappLink } from "../helpers/whatsappLink";
@@ -49,9 +52,9 @@ export default function QuemSomosPage() {
         </div>
 
         <div className={styles.perfil}>
-          <div className={styles.perfilFoto}>
+          <Inclinar className={styles.perfilFoto}>
             <FotoSlot src={fotos.tales} alt="Tales Balotty, tatuador" posicao="50% 15%" />
-          </div>
+          </Inclinar>
           <div>
             <h2 className={styles.titulo}>Tales Balotty</h2>
             <span className={styles.funcao}>Tatuador</span>
@@ -74,9 +77,9 @@ export default function QuemSomosPage() {
         </div>
 
         <div className={`${styles.perfil} ${styles.inverso}`}>
-          <div className={styles.perfilFoto}>
+          <Inclinar className={styles.perfilFoto}>
             <FotoSlot src={fotos.naju} alt="Naju, body piercer" posicao="50% 15%" />
-          </div>
+          </Inclinar>
           <div>
             <h2 className={styles.titulo}>Naju</h2>
             <span className={styles.funcao}>Body piercer</span>
@@ -105,7 +108,9 @@ export default function QuemSomosPage() {
           <div className={styles.espacoGrade}>
             {fotos.espaco.map((f) => (
               <div key={f.src} className={styles.espacoFoto}>
-                <FotoSlot src={f.src} alt={f.alt} posicao={f.posicao} />
+                <AmpliavelFoto src={f.src} alt={f.alt}>
+                  <FotoSlot src={f.src} alt={f.alt} posicao={f.posicao} />
+                </AmpliavelFoto>
               </div>
             ))}
           </div>

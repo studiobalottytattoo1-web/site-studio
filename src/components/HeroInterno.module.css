@@ -150,3 +150,11 @@
 .comFoto .texto {
   text-shadow: 0 1px 2px rgba(20, 16, 14, 0.5), 0 1px 12px rgba(20, 16, 14, 0.35);
 }
+
+/* A foto do topo se desloca de leve com o cursor (só com mouse e sem pedido de pouco movimento). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fundoFoto {
+    transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -12px), 0) scale(1.05);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
