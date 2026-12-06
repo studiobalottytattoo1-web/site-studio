@@ -1,7 +1,7 @@
 {
   // Configuração para publicar o site na Cloudflare Workers (site estático).
   // O build gera a pasta dist; as rotas como /tatuagem caem no index.html.
-  "name": "site-studio",
+  "name": "studio-balotty",
   "compatibility_date": "2025-04-01",
   "assets": {
     "directory": "./dist",
