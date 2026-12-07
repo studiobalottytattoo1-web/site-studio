@@ -162,6 +162,34 @@
   }
 }
 
+/* Foto que cresce até o tamanho certo ao aparecer (Revelar com variante "escala"). */
+.revelarEscala {
+  opacity: 0;
+  transform: scale(0.92) translateY(30px);
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--atraso, 0ms);
+}
+.revelarEscalaVista {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .revelarEscala {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Linha de texto que clareia conforme a rolagem (TextoRolagem). */
+.linhaRolagem {
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  line-height: 1.4;
+  font-weight: 300;
+  color: var(--marrom);
+  will-change: opacity, transform;
+}
+
 /* Foto que inclina na direção do cursor (Inclinar). Só com mouse e sem pedido de pouco movimento. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .inclinar {

@@ -1,0 +1,77 @@
+.sobre {
+  background: var(--algodao);
+  padding: 5.5rem 1.5rem 5rem;
+  overflow: hidden;
+}
+.dentro {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.rotulo {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--madeira-texto);
+}
+.palco {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 1.2rem;
+  min-height: clamp(440px, 58vw, 600px);
+}
+/* Nome do estúdio: fica atrás da foto (z-index menor). */
+.titulo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font: 400 clamp(3.2rem, 14vw, 10.5rem) / 0.9 var(--font-family-display);
+  color: var(--marrom);
+}
+.titulo em {
+  font-style: italic;
+  color: var(--madeira-texto);
+}
+.arcoEnvolve {
+  position: relative;
+  z-index: 1;
+  width: min(360px, 76%);
+  margin-top: clamp(2.6rem, 9vw, 5.2rem);
+}
+.arco {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  background: var(--marrom);
+  box-shadow: 0 30px 60px -30px rgba(36, 35, 33, 0.55);
+}
+.texto {
+  display: grid;
+  gap: 1rem;
+  max-width: 40ch;
+  margin: 3.2rem auto 0;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .sobre {
+    padding: 4rem 1.25rem 4rem;
+  }
+  .palco {
+    min-height: 0;
+  }
+  /* No celular o arco sobe mais, para cobrir o meio do nome e manter a camada. */
+  .arcoEnvolve {
+    margin-top: 1rem;
+  }
+  .texto {
+    margin-top: 2.4rem;
+    text-align: left;
+  }
+}
