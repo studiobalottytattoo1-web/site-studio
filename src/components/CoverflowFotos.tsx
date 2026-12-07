@@ -36,11 +36,12 @@ function usePequeno(): boolean {
   return pequeno;
 }
 
+// Carrossel horizontal com cartas em arco, como janelas que se revezam em perspectiva.
 export function CoverflowFotos() {
   const pequeno = usePequeno();
   return pequeno ? (
-    <CoverflowGaleria fotos={galeria} cardWidth={240} cardHeight={300} altura={380} />
+    <CoverflowGaleria fotos={galeria} cardWidth={240} cardHeight={300} altura={380} forma="arco" />
   ) : (
-    <CoverflowGaleria fotos={galeria} cardWidth={400} cardHeight={400} altura={480} />
+    <CoverflowGaleria fotos={galeria} cardWidth={400} cardHeight={400} altura={480} forma="arco" />
   );
 }

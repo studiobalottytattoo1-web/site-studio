@@ -14,6 +14,7 @@ import { LetrasRevelam } from "../components/LetrasRevelam";
 import { BrilhoCartao } from "../components/efeitos/BrilhoCartao";
 import { AberturaFotos } from "../components/AberturaFotos";
 import { CoverflowFotos } from "../components/CoverflowFotos";
+import { SobreEstudio } from "../components/SobreEstudio";
 import { fotos } from "../helpers/fotos";
 import { contatos } from "../helpers/contatos";
 import styles from "./_index.module.css";
@@ -69,6 +70,8 @@ export default function InicioPage() {
           </div>
         </div>
       </HeroInterativo>
+
+      <SobreEstudio />
 
       <Bloco
         id="servicos"

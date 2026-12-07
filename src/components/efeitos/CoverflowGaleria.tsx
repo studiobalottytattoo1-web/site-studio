@@ -13,6 +13,8 @@ export interface CoverflowGaleriaProps {
   cardHeight: number;
   /** Altura da área onde a galeria aparece. */
   altura: number;
+  /** "arco": cada carta tem topo redondo, como uma janela em arco. */
+  forma?: "padrao" | "arco";
 }
 
 /* Valores fixos do componente original. */
@@ -29,7 +31,7 @@ const DURACAO = 0.6;
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /** Carta em destaque fica de frente; as vizinhas recuam em perspectiva. Clique em qualquer carta para centralizá-la. */
-export function CoverflowGaleria({ fotos, cardWidth, cardHeight, altura }: CoverflowGaleriaProps) {
+export function CoverflowGaleria({ fotos, cardWidth, cardHeight, altura, forma = "padrao" }: CoverflowGaleriaProps) {
   const n = fotos.length;
   const [ativa, setAtiva] = useState(0);
   const travadoRef = useRef(false);
@@ -122,7 +124,7 @@ export function CoverflowGaleria({ fotos, cardWidth, cardHeight, altura }: Cover
             top: "50%",
             width: cardWidth,
             height: cardHeight,
-            borderRadius: raioEfetivo,
+            borderRadius: forma === "arco" ? `${cardWidth / 2}px ${cardWidth / 2}px 0 0` : raioEfetivo,
             overflow: "hidden",
             transformStyle: "preserve-3d",
             transformOrigin: "center center",
